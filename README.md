@@ -6,7 +6,7 @@ Type `/animate create a 20s vid in ps2 style: grandma outruns the cops` in Claud
 
 ## The styles
 
-All styles are invoked through the single `/animate` skill by naming the style:
+All styles are invoked through the single `/animate` skill by naming the style. If you forget the style, `/animate` asks you which one to use:
 
 | Style | What it makes | Try it with |
 |---|---|---|
