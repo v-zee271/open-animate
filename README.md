@@ -1,28 +1,30 @@
 # Claude animation skills
 
-Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer.
+Type `/animate create a 20s vid in ps2 style: grandma outruns the cops` in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer.
 
 ![All the styles, looping: ps2, sims, roblox, anthropic, vox, low-poly, minecraft, zach-3d-films, kurzgesagt, dan-koe, stick-figure, map-route, breakdown, graph, minimalistic-graphics](docs/all-styles.gif)
 
 ## The styles
 
-| Skill | What it makes | Try it with |
+All styles are invoked through the single `/animate` skill by naming the style:
+
+| Style | What it makes | Try it with |
 |---|---|---|
-| `/ps2` **new** | A PlayStation-2-era game scene with a radar, wanted stars and MISSION PASSED | `grandma outruns the cops` |
-| `/sims` **new** | A 2004 life-sim: cut-away house, floating crystal, need bars | `my Sim tries to make toast` |
-| `/roblox` **new** | A blocky game-world story with one-word captions | `the floor is lava, at school` |
-| `/anthropic` **new** | A quiet launch film: one locked horizon, whole worlds cutting around it | `every horizon humans have crossed` |
-| `/vox` **new** | A paper-collage explainer: pop-up map, red yarn, highlighter | `why planes avoid Tibet` |
-| `/low-poly` | PS1-era 3D with chunky pixels and wobbly edges | `the dog who waited at the station for 10 years` |
-| `/minecraft` | A voxel build that puts itself together block by block | `build a tiny cottage block by block` |
-| `/zach-3d-films` | A 3D cartoon "what if" explainer, timed to your voiceover (also `/zach-d-films`) | `could ancient armour stop an arrow?` |
-| `/kurzgesagt` | Flat-vector space with glowing planets and label tags | `do all the planets fit between Earth and the Moon?` |
-| `/dan-koe` | Black-and-white line art: one dot grows into a tree | `one choice, then the next` |
-| `/stick-figure` | A stick-figure explainer with music and sound effects | `why did pirates wear eye patches?` |
-| `/map-route` | A 3D city map with a route that draws itself | `home to the gym, 2.8 km` |
-| `/breakdown` | A phone that comes apart, every part labelled | `my phone, every part labelled` |
-| `/graph` | One line and one big number that counts up | `0 to 100K followers in 9 months` |
-| `/minimalistic-graphics` | Hairline steps and one white dot | `every step feels small until you look back` |
+| `ps2` | A PlayStation-2-era game scene with a radar, wanted stars and MISSION PASSED | `/animate ... in ps2 style: grandma outruns the cops` |
+| `sims` | A 2004 life-sim: cut-away house, floating crystal, need bars | `/animate ... in sims style: my Sim tries to make toast` |
+| `roblox` | A blocky game-world story with one-word captions | `/animate ... in roblox style: the floor is lava, at school` |
+| `anthropic` | A quiet launch film: one locked horizon, whole worlds cutting around it | `/animate ... in anthropic style: every horizon humans have crossed` |
+| `vox` | A paper-collage explainer: pop-up map, red yarn, highlighter | `/animate ... in vox style: why planes avoid Tibet` |
+| `low-poly` | PS1-era 3D with chunky pixels and wobbly edges | `/animate ... in low-poly style: the dog who waited at the station for 10 years` |
+| `minecraft` | A voxel build that puts itself together block by block | `/animate ... in minecraft style: build a tiny cottage block by block` |
+| `zach-3d-films` | A 3D cartoon "what if" explainer, timed to your voiceover (also `zach-d-films`) | `/animate ... in zach-3d-films style: could ancient armour stop an arrow?` |
+| `kurzgesagt` | Flat-vector space with glowing planets and label tags | `/animate ... in kurzgesagt style: do all the planets fit between Earth and the Moon?` |
+| `dan-koe` | Black-and-white line art: one dot grows into a tree | `/animate ... in dan-koe style: one choice, then the next` |
+| `stick-figure` | A stick-figure explainer with music and sound effects | `/animate ... in stick-figure style: why did pirates wear eye patches?` |
+| `map-route` | A 3D city map with a route that draws itself | `/animate ... in map-route style: home to the gym, 2.8 km` |
+| `breakdown` | A phone that comes apart, every part labelled | `/animate ... in breakdown style: my phone, every part labelled` |
+| `graph` | One line and one big number that counts up | `/animate ... in graph style: 0 to 100K followers in 9 months` |
+| `minimalistic-graphics` | Hairline steps and one white dot | `/animate ... in minimalistic-graphics style: every step feels small until you look back` |
 
 ## Install
 
@@ -37,7 +39,7 @@ cd ~/claude-animation-skills && ./install.sh
 Then open Claude Code anywhere and type a skill's name with your idea.
 
 - **Update:** `git pull && ./install.sh`
-- **Voice:** `/stick-figure` and `/zach-3d-films` need a free voice and word timings. They run on your computer with no API key. Run `./install.sh --voice` once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own `python3` is 3.9, so run `brew install python@3.12` if you have nothing newer, and the setup finds it.
+- **Voice:** the `stick-figure` and `zach-3d-films` styles need a free voice and word timings. They run on your computer with no API key. Run `./install.sh --voice` once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own `python3` is 3.9, so run `brew install python@3.12` if you have nothing newer, and the setup finds it.
 - **Windows:** `/zach-d-films` has its own PowerShell setup (`kit\setup.ps1`, see the "On Windows" section of its `SKILL.md`), and the older quick skills have been run from Git Bash. The rest is only tested on macOS and Linux.
 - **Slow downloads:** if IPv6 stalls on your network, the setup switches to IPv4 by itself. `ANIM_IPV4=1 ./install.sh` forces it.
 - **As a plugin:** run `/plugin marketplace add artemnovitckii/claude-animation-skills`, then `/plugin install animation-skills@claude-animation-skills`. The names get a prefix (`/animation-skills:graph`). The git clone above is the route tested end to end.
