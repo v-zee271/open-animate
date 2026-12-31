@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / 'kit'))
+sys.path.insert(0, str(HERE.parents[3] / 'kit'))
 import anim  # noqa: E402
 
 import re  # noqa: E402

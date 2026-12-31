@@ -23,7 +23,7 @@ description: Makes a Vox style paper-collage explainer shot for a reel. A real d
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
-KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
+KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
 Needs ffmpeg and Node. It renders with WebGL in headless Chrome.

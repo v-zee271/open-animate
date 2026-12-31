@@ -21,7 +21,7 @@ A worked example comes with it: `engine/` is a finished 29.5 s short, "Could anc
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
-KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
+KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","..","..","kit")))' "$SKILL_DIR")
 [ -d "$KIT/node_modules/playwright" ] || bash "$KIT/setup.sh"
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # word timings + free voice, ~1 GB once
 PY="$KIT/.venv/bin/python"

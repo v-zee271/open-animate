@@ -22,7 +22,7 @@ This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 ENGINE="$SKILL_DIR/engine"
-KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
+KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","..","..","kit")))' "$SKILL_DIR")
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # ~1 GB of voice models, once
 PY="$KIT/.venv/bin/python"; export NODE_PATH="$KIT/node_modules"
 ```
