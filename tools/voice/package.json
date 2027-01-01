@@ -1,0 +1,13 @@
+{
+  "name": "vidgen-voice",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local voiceover tooling (Kokoro-82M via kokoro-onnx, Parakeet word timings via sherpa-onnx, ffmpeg voice/bed mixing).",
+  "scripts": {
+    "voices": "node voice.mjs voices",
+    "say": "node voice.mjs say",
+    "align": "node voice.mjs align",
+    "mix": "node voice.mjs mix"
+  }
+}

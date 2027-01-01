@@ -1,0 +1,18 @@
+{
+  "name": "vidgen-audio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local procedural music and SFX renderer for vidgen reels",
+  "scripts": {
+    "smoke": "node smoke-offline.mjs",
+    "tone": "node test-tone.mjs",
+    "render": "node render.mjs",
+    "mux": "node mux.mjs"
+  },
+  "dependencies": {
+    "jsfxr": "1.4.1",
+    "node-web-audio-api": "2.3.0",
+    "tone": "15.1.22"
+  }
+}
