@@ -1,6 +1,5 @@
 kit/node_modules/
 kit/vendor/
-kit/models
 kit/models/
 kit/.venv/
 __pycache__/
@@ -8,6 +7,10 @@ __pycache__/
 *.snaps/
 .env
 .DS_Store
+tools/audio/node_modules/
+tools/video/node_modules/
+tools/voice/node_modules/
+**/node_modules/
 skills/stick-figure/engine/template/seg/
 skills/stick-figure/engine/template/stills/
 skills/stick-figure/engine/template/silent.mp4
