@@ -1,12 +1,12 @@
 # Claude animation skills
 
-Type `/animate create a 20s vid in ps2 style: grandma outruns the cops` in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer.
+Type `/animate create a 20s vid in ps2 style: grandma outruns the cops` in OpenCode and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer.
 
 ![All the styles, looping: ps2, sims, roblox, anthropic, vox, low-poly, minecraft, zach-3d-films, kurzgesagt, dan-koe, stick-figure, map-route, breakdown, graph, minimalistic-graphics](docs/all-styles.gif)
 
 ## The styles
 
-All styles are invoked through the single `/animate` skill by naming the style. If you forget the style, `/animate` asks you which one to use:
+All styles are invoked through the single `/animate` skill by naming the style. If you forget the style, `/animate` asks you which one to use. Styles live in `skills/animate/styles/<name>/`:
 
 | Style | What it makes | Try it with |
 |---|---|---|
@@ -26,45 +26,69 @@ All styles are invoked through the single `/animate` skill by naming the style. 
 | `graph` | One line and one big number that counts up | `/animate ... in graph style: 0 to 100K followers in 9 months` |
 | `minimalistic-graphics` | Hairline steps and one white dot | `/animate ... in minimalistic-graphics style: every step feels small until you look back` |
 
-## Install
+## Install (Windows)
 
-You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
+This fork is Windows-only. It is meant to live inside the vidgen repo at
+`.opencode\_vendor\claude-animation-skills`, but it also works cloned anywhere — one
+`install.ps1` sets up dependencies and junctions the skills/tools into place.
 
-```bash
-brew install ffmpeg node        # if you don't have them
-git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
-cd ~/claude-animation-skills && ./install.sh
+```powershell
+git clone https://github.com/v-zee271/claude-animation-skills.git
+cd claude-animation-skills
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Then open Claude Code anywhere and type a skill's name with your idea.
+`install.ps1` runs `kit\setup.ps1` (picture engines), `kit\setup-voice.ps1` (Kokoro +
+Parakeet, ~1 GB, Python pinned to 3.12) and `kit\setup-audio.ps1` (Tone.js music/SFX),
+then junctions `skills\animate`, `kit\` and `tools\` into the vidgen layout
+(`.opencode\skills\animate`, `.opencode\kit`, `<vidgen>\tools`). Any pre-existing real
+copies of those are backed up first to `.opencode\skills\bck\` as incrementing zips.
+Safe to re-run: everything present is skipped and nothing is backed up twice.
+Use `-SkipPicture` / `-SkipVoice` / `-SkipAudio` to skip a part.
 
-- **Update:** `git pull && ./install.sh`
-- **Voice:** the `stick-figure` and `zach-3d-films` styles need a free voice and word timings. They run on your computer with no API key. Run `./install.sh --voice` once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own `python3` is 3.9, so run `brew install python@3.12` if you have nothing newer, and the setup finds it.
-- **Windows:** `/zach-d-films` has its own PowerShell setup (`kit\setup.ps1`, see the "On Windows" section of its `SKILL.md`), and the older quick skills have been run from Git Bash. The rest is only tested on macOS and Linux.
-- **Slow downloads:** if IPv6 stalls on your network, the setup switches to IPv4 by itself. `ANIM_IPV4=1 ./install.sh` forces it.
-- **As a plugin:** run `/plugin marketplace add artemnovitckii/claude-animation-skills`, then `/plugin install animation-skills@claude-animation-skills`. The names get a prefix (`/animation-skills:graph`). The git clone above is the route tested end to end.
+Then open OpenCode in the vidgen repo and type `/animate` with your idea.
+**Update:** `git pull` in this repo, then re-run `.\install.ps1`.
+
+## The sound rule (read this)
+
+Every picture engine renders a **silent** mp4 (1080x1920, 30 fps, no audio stream).
+That silent file is an intermediate, never the deliverable. A finished reel always goes
+through the shared audio layer in `tools\`:
+
+1. `tools\video\picture.mjs <style> <spec-or-reel>` → silent mp4 + `<name>.picture.json` manifest
+2. `tools\voice\voice.mjs say --align ...` → voiceover + word timings (voice is optional per reel)
+3. `tools\audio\render.mjs <name>.audio.json` → music/SFX bed from a cue sheet
+4. `tools\voice\voice.mjs mix ...` → voice over the bed (skip when no voice)
+5. `tools\audio\mux.mjs ...` → final mp4 (fade + loudnorm -14 LUFS + AAC; video stream copied)
+
+A music-only or voice-only reel is fine; a truly silent final mp4 is not.
+Run `node tools\doctor.mjs` first whenever tools seem broken.
 
 ## What to expect
 
-- **Most skills are quick.** You get an mp4 (1080x1920, 30 fps, no sound) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes.
-- **The new five come with a kit of parts:** people, cars, rooms, worlds and paper, listed in each `SKILL.md`. Changing the words is quick. For your own story, Claude keeps the kit and writes a new scene, so plan on a few rounds.
+- **Most styles are quick for picture.** You get a silent mp4 (1080x1920, 30 fps) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes. Add voice/music/mux (above) to finish.
+- **The new five come with a kit of parts:** people, cars, rooms, worlds and paper, listed in each `SKILL.md`. Changing the words is quick. For your own story, the agent keeps the kit and writes a new scene, so plan on a few rounds.
 - **`/stick-figure` and `/zach-3d-films` are full explainer reels** with a script, a voiceover and timed captions. Plan on a working session, not one command.
 
 <details>
 <summary>How it's built, and how to add your own</summary>
 
 ```
-skills/<name>/SKILL.md          what Claude follows: steps, the spec, taste rules
-skills/<name>/build.py          spec.json -> template.html -> HyperFrames -> mp4   (all the quick skills)
-skills/<name>/template.html     the animation (GSAP, or three.js for the 3D ones)
-skills/stick-figure/engine/     canvas engine, voice + timing tools, make.sh, and the pirate reel as the template
-skills/zach-d-films/engine/     three.js engine (people, props, effects, renderer) and the armour short as the example
-kit/anim.py                     shared: fill a template, render, snapshots, contact sheet
-kit/words.py                    word timings for a voiceover (Parakeet, on your computer)
-kit/setup.sh                    one-time setup
+skills/animate/SKILL.md          routing: pick a style, then follow its SKILL.md
+skills/animate/styles/<name>/SKILL.md   what the agent follows: steps, the spec, taste rules
+skills/animate/styles/<name>/build.py   spec.json -> template.html -> HyperFrames -> silent mp4 (the quick skills)
+skills/animate/styles/<name>/template.html  the animation (GSAP, or three.js for the 3D ones)
+skills/animate/styles/stick-figure/engine/  canvas engine + the pirate reel as the template
+skills/animate/styles/zach-d-films/engine/  three.js engine (people, props, effects, renderer) and the armour short as the example
+tools/video/picture.mjs          style dispatcher: any style -> silent mp4 + manifest
+tools/voice/, tools/audio/       shared voiceover, music/SFX, mix and final mux
+kit/anim.py                      shared: fill a template, render, snapshots, contact sheet
+kit/words.py                     word timings for a voiceover (Parakeet, on your computer)
+kit/setup.ps1 / setup-voice.ps1 / setup-audio.ps1   one-time Windows setup (picture / voice / audio)
+install.ps1                      backups + setups + junctions into the vidgen layout
 ```
 
-`install.sh` links every skill into `~/.claude/skills/` and runs the one-time setup. To add a quick skill, copy a folder like `skills/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then run `./install.sh` again.
+To add a quick skill, copy a folder like `skills/animate/styles/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then run `.\install.ps1` again.
 
 </details>
 
